@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Bangladesh Book Store</title>
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+
+    <style>
+        body {
+            background: var(--bg-secondary);
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+        }
+
+        .admin-sidebar {
+            background: var(--bg-primary);
+            border-right: 1px solid var(--border-light);
+            padding: var(--spacing-6);
+        }
+
+        .admin-header {
+            text-align: center;
+            margin-bottom: var(--spacing-8);
+            padding-bottom: var(--spacing-6);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .admin-logo {
+            color: var(--primary-color);
+            font-size: var(--font-size-2xl);
+            margin-bottom: var(--spacing-3);
+        }
+
+        .admin-title {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-2);
+        }
+
+        .admin-subtitle {
+            color: var(--text-muted);
+            font-size: var(--font-size-sm);
+        }
+
+        .admin-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .admin-nav-item {
+            margin-bottom: var(--spacing-2);
+        }
+
+        .admin-nav-link {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-3);
+            padding: var(--spacing-3) var(--spacing-4);
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: var(--radius-lg);
+            transition: all var(--transition-fast);
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+        }
+
+        .admin-nav-link:hover,
+        .admin-nav-link.active {
+            background: var(--primary-light);
+            color: var(--primary-color);
+        }
+
+        .admin-nav-icon {
+            width: 20px;
+            text-align: center;
+        }
+
+        .admin-main {
+            padding: var(--spacing-6);
+            overflow-y: auto;
+        }
+
+        .admin-topbar {
+            background: var(--bg-primary);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-4) var(--spacing-6);
+            margin-bottom: var(--spacing-6);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .topbar-left h1 {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-4);
+        }
+
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-3);
+        }
+
+        .admin-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .admin-user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .admin-user-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: var(--font-size-sm);
+        }
+
+        .admin-user-role {
+            color: var(--text-muted);
+            font-size: var(--font-size-xs);
+        }
+
+        .logout-btn {
+            background: var(--error-color);
+            color: white;
+            border: none;
+            padding: var(--spacing-2) var(--spacing-4);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+            transition: background-color var(--transition-fast);
+        }
+
+        .logout-btn:hover {
+            background: var(--error-dark);
+        }
+
+        .dashboard-content {
+            display: none;
+        }
+
+        .dashboard-content.active {
+            display: block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-6);
+            margin-bottom: var(--spacing-8);
+        }
+
+        .stat-card {
+            background: var(--bg-primary);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-6);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-light);
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--font-size-xl);
+            margin: 0 auto var(--spacing-4);
+        }
+
+        .stat-value {
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-2);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: var(--font-size-sm);
+        }
+
+        .dashboard-section {
+            background: var(--bg-primary);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-6);
+            margin-bottom: var(--spacing-6);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-6);
+            padding-bottom: var(--spacing-4);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .section-title {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .coming-soon {
+            text-align: center;
+            padding: var(--spacing-8);
+            color: var(--text-muted);
+        }
+
+        .coming-soon i {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-4);
+            color: var(--primary-color);
+        }
+
+        .coming-soon h3 {
+            font-size: var(--font-size-xl);
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-3);
+        }
+
+        @media (max-width: 991px) {
+            .admin-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-sidebar {
+                display: none;
+            }
+
+            .topbar-left h1 {
+                font-size: var(--font-size-lg);
+            }
+
+            .admin-user-info {
+                display: none;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .admin-main {
+                padding: var(--spacing-4);
+            }
+
+            .admin-topbar {
+                padding: var(--spacing-3) var(--spacing-4);
+                flex-direction: column;
+                gap: var(--spacing-3);
+                align-items: stretch;
+            }
+
+            .topbar-right {
+                justify-content: space-between;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-4);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <div class="admin-sidebar">
+            <div class="admin-header">
+                <div class="admin-logo">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h2 class="admin-title">Admin Panel</h2>
+                <p class="admin-subtitle">Bangladesh Book Store</p>
+            </div>
+
+            <nav>
+                <ul class="admin-nav">
+                    <li class="admin-nav-item">
+                        <a href="#dashboard" class="admin-nav-link active" onclick="showSection('dashboard')">
+                            <i class="fas fa-tachometer-alt admin-nav-icon"></i>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="#books" class="admin-nav-link" onclick="showSection('books')">
+                            <i class="fas fa-book admin-nav-icon"></i>
+                            Books
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="#orders" class="admin-nav-link" onclick="showSection('orders')">
+                            <i class="fas fa-shopping-cart admin-nav-icon"></i>
+                            Orders
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="#customers" class="admin-nav-link" onclick="showSection('customers')">
+                            <i class="fas fa-users admin-nav-icon"></i>
+                            Customers
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="#analytics" class="admin-nav-link" onclick="showSection('analytics')">
+                            <i class="fas fa-chart-bar admin-nav-icon"></i>
+                            Analytics
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="#settings" class="admin-nav-link" onclick="showSection('settings')">
+                            <i class="fas fa-cog admin-nav-icon"></i>
+                            Settings
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="admin-main">
+            <!-- Top Bar -->
+            <div class="admin-topbar">
+                <div class="topbar-left">
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="topbar-right">
+                    <div class="admin-user">
+                        <div class="admin-avatar" id="adminAvatar">A</div>
+                        <div class="admin-user-info">
+                            <div class="admin-user-name" id="adminName">Admin User</div>
+                            <div class="admin-user-role" id="adminRole">Super Admin</div>
+                        </div>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div id="dashboard" class="dashboard-content active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="stat-value" id="totalBooks">0</div>
+                        <div class="stat-label">Total Books</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-value" id="totalOrders">0</div>
+                        <div class="stat-label">Total Orders</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-value" id="totalCustomers">0</div>
+                        <div class="stat-label">Customers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="stat-value" id="totalRevenue">৳0</div>
+                        <div class="stat-label">Total Revenue</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h3 class="section-title">Recent Orders</h3>
+                        <a href="#orders" class="btn btn-primary btn-sm" onclick="showSection('orders')">
+                            View All Orders
+                        </a>
+                    </div>
+                    <div class="coming-soon">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Coming Soon</h3>
+                        <p>Order management features will be available here.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Books Content -->
+            <div id="books" class="dashboard-content">
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h3 class="section-title">Manage Books</h3>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            Add New Book
+                        </button>
+                    </div>
+                    <div class="coming-soon">
+                        <i class="fas fa-book-open"></i>
+                        <h3>Book Management</h3>
+                        <p>Book management features will be implemented here.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Content -->
+            <div id="orders" class="dashboard-content">
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h3 class="section-title">Order Management</h3>
+                        <div>
+                            <button class="btn btn-secondary btn-sm">
+                                <i class="fas fa-filter"></i>
+                                Filter
+                            </button>
+                            <button class="btn btn-secondary btn-sm">
+                                <i class="fas fa-download"></i>
+                                Export
+                            </button>
+                        </div>
+                    </div>
+                    <div class="coming-soon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>Order Management</h3>
+                        <p>Order processing and tracking features will be available here.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customers Content -->
+            <div id="customers" class="dashboard-content">
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h3 class="section-title">Customer Management</h3>
+                    </div>
+                    <div class="coming-soon">
+                        <i class="fas fa-users"></i>
+                        <h3>Customer Management</h3>
+                        <p>Customer data and analytics will be displayed here.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Content -->
+            <div id="analytics" class="dashboard-content">
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h3 class="section-title">Analytics & Reports</h3>
+                    </div>
+                    <div class="coming-soon">
+                        <i class="fas fa-chart-bar"></i>
+                        <h3>Analytics Dashboard</h3>
+                        <p>Sales analytics and business insights will be shown here.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Content -->
+            <div id="settings" class="dashboard-content">
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h3 class="section-title">System Settings</h3>
+                    </div>
+                    <div class="coming-soon">
+                        <i class="fas fa-cog"></i>
+                        <h3>Settings Panel</h3>
+                        <p>System configuration options will be available here.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.dashboard-content');
+            sections.forEach(section => section.classList.remove('active'));
+
+            // Show selected section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            // Update navigation
+            const navLinks = document.querySelectorAll('.admin-nav-link');
+            navLinks.forEach(link => link.classList.remove('active'));
+
+            const activeLink = document.querySelector(`[href="#${sectionId}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+
+            // Update page title
+            const pageTitle = document.getElementById('pageTitle');
+            const titles = {
+                'dashboard': 'Dashboard',
+                'books': 'Manage Books',
+                'orders': 'Order Management',
+                'customers': 'Customer Management',
+                'analytics': 'Analytics & Reports',
+                'settings': 'System Settings'
+            };
+            pageTitle.textContent = titles[sectionId] || 'Dashboard';
+        }
+
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('adminToken');
+                localStorage.removeItem('adminData');
+                window.location.href = '/admin';
+            }
+        }
+
+        // Load admin data
+        function loadAdminData() {
+            const adminData = localStorage.getItem('adminData');
+            if (adminData) {
+                try {
+                    const admin = JSON.parse(adminData);
+                    const adminName = document.getElementById('adminName');
+                    const adminRole = document.getElementById('adminRole');
+                    const adminAvatar = document.getElementById('adminAvatar');
+
+                    if (adminName) adminName.textContent = admin.firstName + ' ' + admin.lastName;
+                    if (adminRole) adminRole.textContent = admin.role;
+                    if (adminAvatar) adminAvatar.textContent = admin.firstName.charAt(0).toUpperCase();
+                } catch (error) {
+                    console.error('Error parsing admin data:', error);
+                }
+            }
+        }
+
+        // Load dashboard stats (placeholder)
+        function loadDashboardStats() {
+            // These would normally come from API calls
+            document.getElementById('totalBooks').textContent = '156';
+            document.getElementById('totalOrders').textContent = '89';
+            document.getElementById('totalCustomers').textContent = '234';
+            document.getElementById('totalRevenue').textContent = '৳45,600';
+        }
+
+        // Check authentication
+        function checkAuth() {
+            const adminToken = localStorage.getItem('adminToken');
+            if (!adminToken) {
+                window.location.href = '/admin';
+                return;
+            }
+
+            // Verify token is still valid
+            fetch('/api/admin/profile', {
+                headers: {
+                    'Authorization': `Bearer ${adminToken}`
+                }
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Invalid token');
+                }
+                return response.json();
+            })
+            .then(data => {
+                // Token is valid, continue
+                loadAdminData();
+                loadDashboardStats();
+            })
+            .catch(error => {
+                console.error('Auth check failed:', error);
+                localStorage.removeItem('adminToken');
+                localStorage.removeItem('adminData');
+                window.location.href = '/admin';
+            });
+        }
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+        });
+    </script>
+</body>
+</html>

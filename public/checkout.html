@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Bangladesh Book Store</title>
+    <meta name="description" content="Complete your order with cash on delivery. Enter your delivery details for book delivery in Bangladesh.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="/css/checkout.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header sticky-top">
+        <div class="container">
+            <nav class="navbar">
+                <div class="nav-brand">
+                    <a href="/" class="brand-link">
+                        <i class="fas fa-book-open"></i>
+                        <span>Bangladesh Book Store</span>
+                    </a>
+                </div>
+                
+                <div class="nav-search">
+                    <form class="search-form" id="searchForm">
+                        <input type="text" placeholder="Search books, authors..." class="search-input" id="searchInput">
+                        <button type="submit" class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="nav-actions">
+                    <a href="/cart" class="cart-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Checkout Progress -->
+    <div class="checkout-progress">
+        <div class="container">
+            <div class="progress-steps">
+                <div class="step completed">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Cart</div>
+                </div>
+                <div class="step active">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Checkout</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Confirmation</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-nav">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="/">Home</a></li>
+                <li><a href="/cart">Cart</a></li>
+                <li class="active">Checkout</li>
+            </ol>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Empty Cart Redirect -->
+            <div class="empty-cart-redirect" id="emptyCartRedirect" style="display: none;">
+                <div class="empty-content">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h2>Your cart is empty</h2>
+                    <p>Please add some books to your cart before checkout.</p>
+                    <a href="/books" class="btn btn-primary btn-lg">Browse Books</a>
+                </div>
+            </div>
+
+            <!-- Checkout Form -->
+            <div class="checkout-container" id="checkoutContainer">
+                <div class="checkout-layout">
+                    <!-- Customer Information -->
+                    <div class="checkout-form">
+                        <h2>Delivery Information</h2>
+                        
+                        <form id="checkoutForm" class="form">
+                            <!-- Personal Information -->
+                            <div class="form-section">
+                                <h3>Personal Information</h3>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="customerName">Full Name *</label>
+                                        <input type="text" id="customerName" name="customerName" required 
+                                               placeholder="Enter your full name">
+                                        <div class="error-message" id="customerNameError"></div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="customerPhone">Phone Number *</label>
+                                        <input type="tel" id="customerPhone" name="customerPhone" required 
+                                               placeholder="01XXXXXXXXX" pattern="^(\+88)?01[3-9]\d{8}$">
+                                        <div class="form-help">Enter a valid Bangladeshi phone number</div>
+                                        <div class="error-message" id="customerPhoneError"></div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="customerEmail">Email Address (Optional)</label>
+                                        <input type="email" id="customerEmail" name="customerEmail" 
+                                               placeholder="your.email@example.com">
+                                        <div class="form-help">We'll send order updates to this email</div>
+                                        <div class="error-message" id="customerEmailError"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Delivery Address -->
+                            <div class="form-section">
+                                <h3>Delivery Address</h3>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="streetAddress">Street Address *</label>
+                                        <textarea id="streetAddress" name="streetAddress" required 
+                                                  placeholder="House number, street name, area"
+                                                  rows="2"></textarea>
+                                        <div class="error-message" id="streetAddressError"></div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="area">Area/Locality *</label>
+                                        <input type="text" id="area" name="area" required 
+                                               placeholder="Area or locality name">
+                                        <div class="error-message" id="areaError"></div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="city">City *</label>
+                                        <select id="city" name="city" required>
+                                            <option value="">Select City</option>
+                                            <option value="Dhaka">Dhaka</option>
+                                            <option value="Chattogram">Chattogram</option>
+                                            <option value="Sylhet">Sylhet</option>
+                                            <option value="Rajshahi">Rajshahi</option>
+                                            <option value="Khulna">Khulna</option>
+                                            <option value="Barishal">Barishal</option>
+                                            <option value="Rangpur">Rangpur</option>
+                                            <option value="Mymensingh">Mymensingh</option>
+                                            <option value="Cumilla">Cumilla</option>
+                                            <option value="Gazipur">Gazipur</option>
+                                            <option value="Narayanganj">Narayanganj</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                        <div class="error-message" id="cityError"></div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="district">District *</label>
+                                        <input type="text" id="district" name="district" required 
+                                               placeholder="District name">
+                                        <div class="error-message" id="districtError"></div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="postalCode">Postal Code (Optional)</label>
+                                        <input type="text" id="postalCode" name="postalCode" 
+                                               placeholder="1234" pattern="\d{4}">
+                                        <div class="form-help">4-digit postal code</div>
+                                        <div class="error-message" id="postalCodeError"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Delivery Instructions -->
+                            <div class="form-section">
+                                <h3>Additional Information</h3>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="deliveryInstructions">Delivery Instructions (Optional)</label>
+                                        <textarea id="deliveryInstructions" name="deliveryInstructions" 
+                                                  placeholder="Any special instructions for delivery (e.g., call before delivery, gate color, landmarks)"
+                                                  rows="3"></textarea>
+                                        <div class="form-help">Help our delivery person find you easily</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Payment Method -->
+                            <div class="form-section">
+                                <h3>Payment Method</h3>
+                                
+                                <div class="payment-options">
+                                    <div class="payment-option selected">
+                                        <input type="radio" id="cod" name="paymentMethod" value="Cash on Delivery" checked>
+                                        <label for="cod" class="payment-label">
+                                            <div class="payment-icon">
+                                                <i class="fas fa-money-bill-wave"></i>
+                                            </div>
+                                            <div class="payment-details">
+                                                <strong>Cash on Delivery</strong>
+                                                <p>Pay when you receive your books</p>
+                                            </div>
+                                            <div class="payment-check">
+                                                <i class="fas fa-check"></i>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="cod-info">
+                                    <div class="info-card">
+                                        <i class="fas fa-info-circle"></i>
+                                        <div>
+                                            <strong>How Cash on Delivery works:</strong>
+                                            <ul>
+                                                <li>We'll call you to confirm your order</li>
+                                                <li>Your books will be delivered to your address</li>
+                                                <li>Pay the delivery person when you receive your order</li>
+                                                <li>Check your books before payment</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Terms and Conditions -->
+                            <div class="form-section">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="agreeTerms" name="agreeTerms" required>
+                                            <span class="checkmark"></span>
+                                            I agree to the <a href="#" onclick="openTermsModal()">Terms and Conditions</a> 
+                                            and <a href="#" onclick="openPrivacyModal()">Privacy Policy</a> *
+                                        </label>
+                                        <div class="error-message" id="agreeTermsError"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Order Summary -->
+                    <div class="order-summary">
+                        <div class="summary-card">
+                            <h3>Order Summary</h3>
+                            
+                            <!-- Order Items -->
+                            <div class="order-items">
+                                <div class="items-header">
+                                    <span>Items (<span id="orderItemCount">0</span>)</span>
+                                    <a href="/cart" class="edit-cart-link">Edit</a>
+                                </div>
+                                
+                                <div class="items-list" id="orderItemsList">
+                                    <!-- Order items will be loaded here -->
+                                </div>
+                            </div>
+
+                            <!-- Price Summary -->
+                            <div class="price-summary">
+                                <div class="summary-row">
+                                    <span>Subtotal</span>
+                                    <span id="orderSubtotal">৳0</span>
+                                </div>
+                                
+                                <div class="summary-row">
+                                    <span>Delivery Charge</span>
+                                    <span id="orderDeliveryCharge">৳0</span>
+                                </div>
+                                
+                                <div class="summary-row total-row">
+                                    <strong>
+                                        <span>Total</span>
+                                        <span id="orderTotal">৳0</span>
+                                    </strong>
+                                </div>
+                            </div>
+
+                            <!-- Delivery Estimate -->
+                            <div class="delivery-estimate">
+                                <div class="estimate-item">
+                                    <i class="fas fa-truck"></i>
+                                    <div>
+                                        <strong>Estimated Delivery</strong>
+                                        <p id="deliveryEstimate">2-5 business days</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Place Order Button -->
+                            <div class="order-actions">
+                                <button type="submit" form="checkoutForm" class="btn btn-primary btn-lg btn-full" id="placeOrderBtn">
+                                    <i class="fas fa-check"></i>
+                                    Place Order
+                                </button>
+                                
+                                <a href="/cart" class="btn btn-outline btn-full">
+                                    <i class="fas fa-arrow-left"></i>
+                                    Back to Cart
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <i class="fas fa-book-open"></i>
+                        <span>Bangladesh Book Store</span>
+                    </div>
+                    <p>Your trusted online bookstore in Bangladesh.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="openContactModal()">Contact Us</a></li>
+                        <li><a href="#" onclick="openHelpModal()">Help & FAQ</a></li>
+                        <li><a href="#" onclick="openDeliveryInfo()">Delivery Info</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 Bangladesh Book Store. All rights reserved.</p>
+                    <div class="payment-methods">
+                        <span>Payment: </span>
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Cash on Delivery</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Processing your order...</p>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content success-modal">
+            <div class="modal-body">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Order Placed Successfully!</h2>
+                <p>Your order has been confirmed and will be processed shortly.</p>
+                <div class="order-details">
+                    <p><strong>Order Number:</strong> <span id="successOrderNumber">-</span></p>
+                    <p><strong>Estimated Delivery:</strong> <span id="successDeliveryDate">-</span></p>
+                </div>
+                <div class="modal-actions">
+                    <a href="/order-confirmation" class="btn btn-primary" id="viewOrderBtn">View Order Details</a>
+                    <a href="/books" class="btn btn-outline">Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/js/utils.js"></script>
+    <script src="/js/cart.js"></script>
+    <script src="/js/main.js"></script>
+    <script src="/js/checkout.js"></script>
+</body>
+</html>

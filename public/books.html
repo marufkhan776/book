@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Books - Bangladesh Book Store</title>
+    <meta name="description" content="Browse our complete collection of books. Fiction, academic, children's books and more with cash on delivery in Bangladesh.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="/css/books.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header sticky-top">
+        <div class="container">
+            <nav class="navbar">
+                <div class="nav-brand">
+                    <a href="/" class="brand-link">
+                        <i class="fas fa-book-open"></i>
+                        <span>Bangladesh Book Store</span>
+                    </a>
+                </div>
+                
+                <div class="nav-search">
+                    <form class="search-form" id="searchForm">
+                        <input type="text" placeholder="Search books, authors..." class="search-input" id="searchInput">
+                        <button type="submit" class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="nav-actions">
+                    <a href="/cart" class="cart-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </nav>
+            
+            <!-- Mobile Menu -->
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="/" class="mobile-menu-item">Home</a>
+                <a href="/books" class="mobile-menu-item active">All Books</a>
+                <a href="/books?category=Fiction" class="mobile-menu-item">Fiction</a>
+                <a href="/books?category=Academic" class="mobile-menu-item">Academic</a>
+                <a href="/books?category=Children" class="mobile-menu-item">Children</a>
+                <a href="/cart" class="mobile-menu-item">Cart</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            <div class="nav-menu">
+                <a href="/" class="nav-item">Home</a>
+                <a href="/books" class="nav-item active">All Books</a>
+                <div class="nav-dropdown">
+                    <span class="nav-item">Categories <i class="fas fa-chevron-down"></i></span>
+                    <div class="dropdown-menu" id="categoriesDropdown">
+                        <a href="/books?category=Fiction">Fiction</a>
+                        <a href="/books?category=Non-Fiction">Non-Fiction</a>
+                        <a href="/books?category=Academic">Academic</a>
+                        <a href="/books?category=Children">Children</a>
+                        <a href="/books?category=Science">Science</a>
+                        <a href="/books?category=History">History</a>
+                        <a href="/books?category=Biography">Biography</a>
+                        <a href="/books?category=Technology">Technology</a>
+                    </div>
+                </div>
+                <a href="/books?featured=true" class="nav-item">Featured</a>
+                <a href="/books?bestseller=true" class="nav-item">Bestsellers</a>
+                <a href="/books?newArrival=true" class="nav-item">New Arrivals</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="page-header-content">
+                <h1 class="page-title" id="pageTitle">All Books</h1>
+                <p class="page-subtitle" id="pageSubtitle">Discover your next favorite read</p>
+                <nav class="breadcrumb">
+                    <a href="/">Home</a>
+                    <span>/</span>
+                    <span id="breadcrumbCurrent">Books</span>
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="content-layout">
+                <!-- Sidebar Filters -->
+                <aside class="sidebar">
+                    <div class="filters-container">
+                        <div class="filters-header">
+                            <h3>Filters</h3>
+                            <button class="clear-filters" id="clearFilters">Clear All</button>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <h4>Categories</h4>
+                            <div class="filter-options" id="categoryFilters">
+                                <!-- Categories will be loaded here -->
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <h4>Language</h4>
+                            <div class="filter-options">
+                                <label class="filter-option">
+                                    <input type="radio" name="language" value="all" checked>
+                                    <span>All Languages</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="radio" name="language" value="Bengali">
+                                    <span>Bengali</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="radio" name="language" value="English">
+                                    <span>English</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="radio" name="language" value="Both">
+                                    <span>Both</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <h4>Book Type</h4>
+                            <div class="filter-options">
+                                <label class="filter-option">
+                                    <input type="radio" name="bookType" value="all" checked>
+                                    <span>All Types</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="radio" name="bookType" value="Physical">
+                                    <span>Physical Books</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="radio" name="bookType" value="eBook">
+                                    <span>eBooks</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <h4>Price Range (৳)</h4>
+                            <div class="price-range">
+                                <input type="number" placeholder="Min" class="price-input" id="minPrice">
+                                <span>to</span>
+                                <input type="number" placeholder="Max" class="price-input" id="maxPrice">
+                                <button class="apply-price" id="applyPrice">Apply</button>
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <h4>Special</h4>
+                            <div class="filter-options">
+                                <label class="filter-option">
+                                    <input type="checkbox" name="special" value="featured">
+                                    <span>Featured Books</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="special" value="bestseller">
+                                    <span>Bestsellers</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="special" value="newArrival">
+                                    <span>New Arrivals</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Main Content Area -->
+                <div class="content-main">
+                    <!-- Toolbar -->
+                    <div class="toolbar">
+                        <div class="toolbar-left">
+                            <button class="mobile-filters-btn" id="mobileFiltersBtn">
+                                <i class="fas fa-filter"></i>
+                                Filters
+                            </button>
+                            <div class="results-count">
+                                <span id="resultsCount">Loading...</span>
+                            </div>
+                        </div>
+                        
+                        <div class="toolbar-right">
+                            <div class="view-toggle">
+                                <button class="view-btn active" data-view="grid" id="gridViewBtn">
+                                    <i class="fas fa-th"></i>
+                                </button>
+                                <button class="view-btn" data-view="list" id="listViewBtn">
+                                    <i class="fas fa-list"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="sort-dropdown">
+                                <select id="sortSelect" class="sort-select">
+                                    <option value="createdAt:desc">Newest First</option>
+                                    <option value="createdAt:asc">Oldest First</option>
+                                    <option value="title:asc">Title A-Z</option>
+                                    <option value="title:desc">Title Z-A</option>
+                                    <option value="price:asc">Price Low to High</option>
+                                    <option value="price:desc">Price High to Low</option>
+                                    <option value="rating.average:desc">Top Rated</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Active Filters -->
+                    <div class="active-filters" id="activeFilters" style="display: none;">
+                        <div class="active-filters-content">
+                            <span class="active-filters-label">Active Filters:</span>
+                            <div class="active-filters-list" id="activeFiltersList"></div>
+                        </div>
+                    </div>
+
+                    <!-- Books Grid -->
+                    <div class="books-container">
+                        <div class="books-grid grid-view" id="booksGrid">
+                            <!-- Books will be loaded here -->
+                            <!-- Loading skeletons -->
+                            <div class="book-card skeleton">
+                                <div class="book-image skeleton-item"></div>
+                                <div class="book-info">
+                                    <div class="skeleton-item skeleton-text"></div>
+                                    <div class="skeleton-item skeleton-text"></div>
+                                    <div class="skeleton-item skeleton-text"></div>
+                                </div>
+                            </div>
+                            <!-- Repeat skeleton cards -->
+                            <div class="book-card skeleton">
+                                <div class="book-image skeleton-item"></div>
+                                <div class="book-info">
+                                    <div class="skeleton-item skeleton-text"></div>
+                                    <div class="skeleton-item skeleton-text"></div>
+                                    <div class="skeleton-item skeleton-text"></div>
+                                </div>
+                            </div>
+                            <div class="book-card skeleton">
+                                <div class="book-image skeleton-item"></div>
+                                <div class="book-info">
+                                    <div class="skeleton-item skeleton-text"></div>
+                                    <div class="skeleton-item skeleton-text"></div>
+                                    <div class="skeleton-item skeleton-text"></div>
+                                </div>
+                            </div>
+                            <div class="book-card skeleton">
+                                <div class="book-image skeleton-item"></div>
+                                <div class="book-info">
+                                    <div class="skeleton-item skeleton-text"></div>
+                                    <div class="skeleton-item skeleton-text"></div>
+                                    <div class="skeleton-item skeleton-text"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- No Results -->
+                        <div class="no-results" id="noResults" style="display: none;">
+                            <div class="no-results-content">
+                                <i class="fas fa-search"></i>
+                                <h3>No books found</h3>
+                                <p>Try adjusting your filters or search terms</p>
+                                <button class="btn btn-primary" onclick="clearAllFilters()">Clear Filters</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination-container">
+                        <nav class="pagination" id="pagination">
+                            <!-- Pagination will be generated here -->
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Mobile Filters Modal -->
+    <div class="mobile-filters-modal" id="mobileFiltersModal">
+        <div class="modal-overlay" onclick="closeMobileFilters()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Filters</h3>
+                <button class="modal-close" onclick="closeMobileFilters()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- Same filters as sidebar will be cloned here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="clearAllFilters()">Clear All</button>
+                <button class="btn btn-primary" onclick="applyMobileFilters()">Apply Filters</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <i class="fas fa-book-open"></i>
+                        <span>Bangladesh Book Store</span>
+                    </div>
+                    <p>Your trusted online bookstore in Bangladesh. We deliver quality books right to your doorstep with cash on delivery.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="/books">All Books</a></li>
+                        <li><a href="/books?featured=true">Featured Books</a></li>
+                        <li><a href="/books?bestseller=true">Bestsellers</a></li>
+                        <li><a href="/books?newArrival=true">New Arrivals</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="/books?category=Fiction">Fiction</a></li>
+                        <li><a href="/books?category=Academic">Academic</a></li>
+                        <li><a href="/books?category=Children">Children</a></li>
+                        <li><a href="/books?category=Science">Science</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="openOrderTracker()">Track Order</a></li>
+                        <li><a href="#" onclick="openContactModal()">Contact Us</a></li>
+                        <li><a href="#" onclick="openHelpModal()">Help & FAQ</a></li>
+                        <li><a href="#" onclick="openDeliveryInfo()">Delivery Info</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 Bangladesh Book Store. All rights reserved.</p>
+                    <div class="payment-methods">
+                        <span>Payment: </span>
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Cash on Delivery</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/js/utils.js"></script>
+    <script src="/js/cart.js"></script>
+    <script src="/js/main.js"></script>
+    <script src="/js/books.js"></script>
+</body>
+</html>

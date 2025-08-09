@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Book Details - Bangladesh Book Store</title>
+    <meta name="description" id="pageDescription" content="Book details and purchase options with cash on delivery in Bangladesh.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="/css/book-details.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header sticky-top">
+        <div class="container">
+            <nav class="navbar">
+                <div class="nav-brand">
+                    <a href="/" class="brand-link">
+                        <i class="fas fa-book-open"></i>
+                        <span>Bangladesh Book Store</span>
+                    </a>
+                </div>
+                
+                <div class="nav-search">
+                    <form class="search-form" id="searchForm">
+                        <input type="text" placeholder="Search books, authors..." class="search-input" id="searchInput">
+                        <button type="submit" class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="nav-actions">
+                    <a href="/cart" class="cart-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            <div class="nav-menu">
+                <a href="/" class="nav-item">Home</a>
+                <a href="/books" class="nav-item">All Books</a>
+                <div class="nav-dropdown">
+                    <span class="nav-item">Categories <i class="fas fa-chevron-down"></i></span>
+                    <div class="dropdown-menu">
+                        <a href="/books?category=Fiction">Fiction</a>
+                        <a href="/books?category=Non-Fiction">Non-Fiction</a>
+                        <a href="/books?category=Academic">Academic</a>
+                        <a href="/books?category=Children">Children</a>
+                        <a href="/books?category=Science">Science</a>
+                        <a href="/books?category=History">History</a>
+                        <a href="/books?category=Biography">Biography</a>
+                        <a href="/books?category=Technology">Technology</a>
+                    </div>
+                </div>
+                <a href="/books?featured=true" class="nav-item">Featured</a>
+                <a href="/books?bestseller=true" class="nav-item">Bestsellers</a>
+                <a href="/books?newArrival=true" class="nav-item">New Arrivals</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-nav">
+        <div class="container">
+            <ol class="breadcrumb" id="breadcrumb">
+                <li><a href="/">Home</a></li>
+                <li><a href="/books">Books</a></li>
+                <li class="loading">Loading...</li>
+            </ol>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Loading State -->
+            <div class="book-details-loading" id="bookDetailsLoading">
+                <div class="loading-content">
+                    <div class="loading-image skeleton-item"></div>
+                    <div class="loading-info">
+                        <div class="skeleton-item skeleton-text large"></div>
+                        <div class="skeleton-item skeleton-text medium"></div>
+                        <div class="skeleton-item skeleton-text small"></div>
+                        <div class="skeleton-item skeleton-text medium"></div>
+                        <div class="skeleton-item skeleton-text large"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Book Details -->
+            <div class="book-details" id="bookDetails" style="display: none;">
+                <div class="book-details-main">
+                    <div class="book-images">
+                        <div class="main-image">
+                            <img id="mainBookImage" src="" alt="" class="book-cover">
+                            <div class="image-badges" id="imageBadges">
+                                <!-- Badges like Featured, Bestseller will be added here -->
+                            </div>
+                        </div>
+                        <div class="thumbnail-images" id="thumbnailImages" style="display: none;">
+                            <!-- Additional images will be added here -->
+                        </div>
+                    </div>
+
+                    <div class="book-info">
+                        <div class="book-header">
+                            <h1 class="book-title" id="bookTitle">Loading...</h1>
+                            <p class="book-author">by <span id="bookAuthor">Loading...</span></p>
+                            
+                            <div class="book-meta">
+                                <div class="book-rating" id="bookRating">
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <span class="rating-text">0.0 (0 reviews)</span>
+                                </div>
+                                
+                                <div class="book-category" id="bookCategory">
+                                    <i class="fas fa-tag"></i>
+                                    <span>Loading...</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="book-pricing">
+                            <div class="price-section">
+                                <div class="current-price" id="currentPrice">৳0</div>
+                                <div class="original-price" id="originalPrice" style="display: none;">৳0</div>
+                                <div class="discount-badge" id="discountBadge" style="display: none;">0% OFF</div>
+                            </div>
+                            
+                            <div class="stock-status" id="stockStatus">
+                                <i class="fas fa-check-circle"></i>
+                                <span>In Stock</span>
+                            </div>
+                        </div>
+
+                        <div class="book-type-selection" id="bookTypeSelection" style="display: none;">
+                            <h4>Choose Type:</h4>
+                            <div class="type-options">
+                                <label class="type-option">
+                                    <input type="radio" name="bookType" value="Physical" checked>
+                                    <span class="type-label">
+                                        <i class="fas fa-book"></i>
+                                        Physical Book
+                                    </span>
+                                </label>
+                                <label class="type-option">
+                                    <input type="radio" name="bookType" value="eBook">
+                                    <span class="type-label">
+                                        <i class="fas fa-download"></i>
+                                        eBook (Download)
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="quantity-section">
+                            <label for="quantity">Quantity:</label>
+                            <div class="quantity-selector">
+                                <button class="qty-btn minus" onclick="changeQuantity(-1)">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <input type="number" id="quantity" value="1" min="1" max="10">
+                                <button class="qty-btn plus" onclick="changeQuantity(1)">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn btn-primary btn-lg add-to-cart-btn" id="addToCartBtn">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Cart
+                            </button>
+                            <button class="btn btn-outline btn-lg" onclick="addToWishlist()">
+                                <i class="far fa-heart"></i>
+                                Wishlist
+                            </button>
+                        </div>
+
+                        <div class="delivery-info">
+                            <div class="delivery-item">
+                                <i class="fas fa-truck"></i>
+                                <div>
+                                    <strong>Cash on Delivery</strong>
+                                    <p>Pay when you receive</p>
+                                </div>
+                            </div>
+                            <div class="delivery-item">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <strong>Fast Delivery</strong>
+                                    <p id="deliveryTime">2-5 business days</p>
+                                </div>
+                            </div>
+                            <div class="delivery-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <div>
+                                    <strong>Secure Shopping</strong>
+                                    <p>Safe & reliable</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book Details Tabs -->
+                <div class="book-details-tabs">
+                    <div class="tabs-header">
+                        <button class="tab-btn active" data-tab="description">Description</button>
+                        <button class="tab-btn" data-tab="details">Details</button>
+                        <button class="tab-btn" data-tab="reviews">Reviews</button>
+                    </div>
+
+                    <div class="tabs-content">
+                        <div class="tab-panel active" id="description">
+                            <div class="book-description" id="bookDescription">
+                                Loading description...
+                            </div>
+                        </div>
+
+                        <div class="tab-panel" id="details">
+                            <div class="book-specifications">
+                                <table class="specs-table">
+                                    <tr>
+                                        <td>Author</td>
+                                        <td id="specAuthor">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Publisher</td>
+                                        <td id="specPublisher">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Publication Year</td>
+                                        <td id="specYear">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Pages</td>
+                                        <td id="specPages">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Language</td>
+                                        <td id="specLanguage">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Category</td>
+                                        <td id="specCategory">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ISBN</td>
+                                        <td id="specISBN">-</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="tab-panel" id="reviews">
+                            <div class="reviews-section">
+                                <div class="reviews-summary">
+                                    <div class="rating-overview">
+                                        <div class="rating-score" id="avgRating">0.0</div>
+                                        <div class="rating-stars" id="avgRatingStars">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                        <div class="rating-count">Based on <span id="reviewCount">0</span> reviews</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="reviews-list">
+                                    <p class="no-reviews">No reviews yet. Be the first to review this book!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error State -->
+            <div class="book-not-found" id="bookNotFound" style="display: none;">
+                <div class="error-content">
+                    <i class="fas fa-book-dead"></i>
+                    <h2>Book Not Found</h2>
+                    <p>Sorry, the book you're looking for doesn't exist or has been removed.</p>
+                    <a href="/books" class="btn btn-primary">Browse All Books</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Related Books Section -->
+    <section class="related-books" id="relatedBooksSection" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Related Books</h2>
+            <div class="books-grid" id="relatedBooksGrid">
+                <!-- Related books will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <i class="fas fa-book-open"></i>
+                        <span>Bangladesh Book Store</span>
+                    </div>
+                    <p>Your trusted online bookstore in Bangladesh. We deliver quality books right to your doorstep with cash on delivery.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="/books">All Books</a></li>
+                        <li><a href="/books?featured=true">Featured Books</a></li>
+                        <li><a href="/books?bestseller=true">Bestsellers</a></li>
+                        <li><a href="/books?newArrival=true">New Arrivals</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="/books?category=Fiction">Fiction</a></li>
+                        <li><a href="/books?category=Academic">Academic</a></li>
+                        <li><a href="/books?category=Children">Children</a></li>
+                        <li><a href="/books?category=Science">Science</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="openOrderTracker()">Track Order</a></li>
+                        <li><a href="#" onclick="openContactModal()">Contact Us</a></li>
+                        <li><a href="#" onclick="openHelpModal()">Help & FAQ</a></li>
+                        <li><a href="#" onclick="openDeliveryInfo()">Delivery Info</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 Bangladesh Book Store. All rights reserved.</p>
+                    <div class="payment-methods">
+                        <span>Payment: </span>
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Cash on Delivery</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="toast" id="successToast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage">Added to cart successfully!</span>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/js/utils.js"></script>
+    <script src="/js/cart.js"></script>
+    <script src="/js/main.js"></script>
+    <script src="/js/book-details.js"></script>
+</body>
+</html>
