@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bangladesh Book Store - Buy Books Online with Cash on Delivery</title>
+    <meta name="description" content="Shop for books online in Bangladesh. Physical books and eBooks with cash on delivery. Students, readers, and collectors welcome!">
+    <meta name="keywords" content="books, bangladesh, online bookstore, cash on delivery, student books, fiction, non-fiction">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header sticky-top">
+        <div class="container">
+            <nav class="navbar">
+                <div class="nav-brand">
+                    <a href="/" class="brand-link">
+                        <i class="fas fa-book-open"></i>
+                        <span>Bangladesh Book Store</span>
+                    </a>
+                </div>
+                
+                <div class="nav-search">
+                    <form class="search-form" id="searchForm">
+                        <input type="text" placeholder="Search books, authors..." class="search-input" id="searchInput">
+                        <button type="submit" class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="nav-actions">
+                    <a href="/cart" class="cart-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </nav>
+            
+            <!-- Mobile Menu -->
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="/" class="mobile-menu-item active">Home</a>
+                <a href="/books" class="mobile-menu-item">All Books</a>
+                <a href="/books?category=Fiction" class="mobile-menu-item">Fiction</a>
+                <a href="/books?category=Academic" class="mobile-menu-item">Academic</a>
+                <a href="/books?category=Children" class="mobile-menu-item">Children</a>
+                <a href="/cart" class="mobile-menu-item">Cart</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            <div class="nav-menu">
+                <a href="/" class="nav-item active">Home</a>
+                <a href="/books" class="nav-item">All Books</a>
+                <div class="nav-dropdown">
+                    <span class="nav-item">Categories <i class="fas fa-chevron-down"></i></span>
+                    <div class="dropdown-menu" id="categoriesDropdown">
+                        <a href="/books?category=Fiction">Fiction</a>
+                        <a href="/books?category=Non-Fiction">Non-Fiction</a>
+                        <a href="/books?category=Academic">Academic</a>
+                        <a href="/books?category=Children">Children</a>
+                        <a href="/books?category=Science">Science</a>
+                        <a href="/books?category=History">History</a>
+                        <a href="/books?category=Biography">Biography</a>
+                        <a href="/books?category=Technology">Technology</a>
+                    </div>
+                </div>
+                <a href="/books?featured=true" class="nav-item">Featured</a>
+                <a href="/books?bestseller=true" class="nav-item">Bestsellers</a>
+                <a href="/books?newArrival=true" class="nav-item">New Arrivals</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        Discover Amazing Books <br>
+                        <span class="text-primary">Delivered to Your Door</span>
+                    </h1>
+                    <p class="hero-description">
+                        Shop from thousands of books with <strong>Cash on Delivery</strong> across Bangladesh. 
+                        Perfect for students, readers, and collectors.
+                    </p>
+                    <div class="hero-features">
+                        <div class="feature-item">
+                            <i class="fas fa-truck"></i>
+                            <span>Cash on Delivery</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Fast Delivery</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Secure Shopping</span>
+                        </div>
+                    </div>
+                    <div class="hero-actions">
+                        <a href="/books" class="btn btn-primary btn-lg">Shop Now</a>
+                        <a href="/books?category=Academic" class="btn btn-outline btn-lg">Student Books</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-book-grid">
+                        <div class="hero-book-item book-1"></div>
+                        <div class="hero-book-item book-2"></div>
+                        <div class="hero-book-item book-3"></div>
+                        <div class="hero-book-item book-4"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h3>Cash on Delivery</h3>
+                    <p>Pay when you receive your books. No online payment required.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Fast Delivery</h3>
+                    <p>2-5 business days delivery across Bangladesh.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <h3>Wide Selection</h3>
+                    <p>Fiction, academic, children's books and more.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile Friendly</h3>
+                    <p>Shop easily from your phone or computer.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Books Section -->
+    <section class="featured-books">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Books</h2>
+                <p class="section-subtitle">Handpicked books for every reader</p>
+                <a href="/books?featured=true" class="btn btn-outline">View All Featured</a>
+            </div>
+            
+            <div class="books-grid" id="featuredBooksGrid">
+                <!-- Featured books will be loaded here by JavaScript -->
+                <div class="book-card skeleton">
+                    <div class="book-image skeleton-item"></div>
+                    <div class="book-info">
+                        <div class="skeleton-item skeleton-text"></div>
+                        <div class="skeleton-item skeleton-text"></div>
+                        <div class="skeleton-item skeleton-text"></div>
+                    </div>
+                </div>
+                <div class="book-card skeleton">
+                    <div class="book-image skeleton-item"></div>
+                    <div class="book-info">
+                        <div class="skeleton-item skeleton-text"></div>
+                        <div class="skeleton-item skeleton-text"></div>
+                        <div class="skeleton-item skeleton-text"></div>
+                    </div>
+                </div>
+                <div class="book-card skeleton">
+                    <div class="book-image skeleton-item"></div>
+                    <div class="book-info">
+                        <div class="skeleton-item skeleton-text"></div>
+                        <div class="skeleton-item skeleton-text"></div>
+                        <div class="skeleton-item skeleton-text"></div>
+                    </div>
+                </div>
+                <div class="book-card skeleton">
+                    <div class="book-image skeleton-item"></div>
+                    <div class="book-info">
+                        <div class="skeleton-item skeleton-text"></div>
+                        <div class="skeleton-item skeleton-text"></div>
+                        <div class="skeleton-item skeleton-text"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Shop by Category</h2>
+                <p class="section-subtitle">Find books that match your interests</p>
+            </div>
+            
+            <div class="categories-grid">
+                <a href="/books?category=Fiction" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Fiction</h3>
+                    <p>Novels, stories & literature</p>
+                </a>
+                
+                <a href="/books?category=Academic" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Academic</h3>
+                    <p>Textbooks & study materials</p>
+                </a>
+                
+                <a href="/books?category=Children" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <h3>Children</h3>
+                    <p>Kids books & picture books</p>
+                </a>
+                
+                <a href="/books?category=Science" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Science</h3>
+                    <p>Scientific & technical books</p>
+                </a>
+                
+                <a href="/books?category=History" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <h3>History</h3>
+                    <p>Historical books & biographies</p>
+                </a>
+                
+                <a href="/books?category=Technology" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Technology</h3>
+                    <p>Programming & IT books</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <div class="newsletter-text">
+                    <h2>Stay Updated</h2>
+                    <p>Get notified about new arrivals and special offers</p>
+                </div>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Enter your email" class="newsletter-input" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <i class="fas fa-book-open"></i>
+                        <span>Bangladesh Book Store</span>
+                    </div>
+                    <p>Your trusted online bookstore in Bangladesh. We deliver quality books right to your doorstep with cash on delivery.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="/books">All Books</a></li>
+                        <li><a href="/books?featured=true">Featured Books</a></li>
+                        <li><a href="/books?bestseller=true">Bestsellers</a></li>
+                        <li><a href="/books?newArrival=true">New Arrivals</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="/books?category=Fiction">Fiction</a></li>
+                        <li><a href="/books?category=Academic">Academic</a></li>
+                        <li><a href="/books?category=Children">Children</a></li>
+                        <li><a href="/books?category=Science">Science</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="openOrderTracker()">Track Order</a></li>
+                        <li><a href="#" onclick="openContactModal()">Contact Us</a></li>
+                        <li><a href="#" onclick="openHelpModal()">Help & FAQ</a></li>
+                        <li><a href="#" onclick="openDeliveryInfo()">Delivery Info</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 Bangladesh Book Store. All rights reserved.</p>
+                    <div class="payment-methods">
+                        <span>Payment: </span>
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Cash on Delivery</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Cart Summary (Floating) -->
+    <div class="cart-summary-float" id="cartSummaryFloat" style="display: none;">
+        <div class="cart-summary-content">
+            <span class="cart-summary-text">Cart: <span id="cartSummaryCount">0</span> items</span>
+            <a href="/cart" class="btn btn-primary btn-sm">View Cart</a>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/js/utils.js"></script>
+    <script src="/js/cart.js"></script>
+    <script src="/js/main.js"></script>
+    <script src="/js/homepage.js"></script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Bangladesh Book Store</title>
+    <meta name="description" content="Review your selected books and proceed to checkout with cash on delivery in Bangladesh.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="/css/cart.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header sticky-top">
+        <div class="container">
+            <nav class="navbar">
+                <div class="nav-brand">
+                    <a href="/" class="brand-link">
+                        <i class="fas fa-book-open"></i>
+                        <span>Bangladesh Book Store</span>
+                    </a>
+                </div>
+                
+                <div class="nav-search">
+                    <form class="search-form" id="searchForm">
+                        <input type="text" placeholder="Search books, authors..." class="search-input" id="searchInput">
+                        <button type="submit" class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="nav-actions">
+                    <a href="/cart" class="cart-link active">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            <div class="nav-menu">
+                <a href="/" class="nav-item">Home</a>
+                <a href="/books" class="nav-item">All Books</a>
+                <div class="nav-dropdown">
+                    <span class="nav-item">Categories <i class="fas fa-chevron-down"></i></span>
+                    <div class="dropdown-menu">
+                        <a href="/books?category=Fiction">Fiction</a>
+                        <a href="/books?category=Non-Fiction">Non-Fiction</a>
+                        <a href="/books?category=Academic">Academic</a>
+                        <a href="/books?category=Children">Children</a>
+                        <a href="/books?category=Science">Science</a>
+                        <a href="/books?category=History">History</a>
+                        <a href="/books?category=Biography">Biography</a>
+                        <a href="/books?category=Technology">Technology</a>
+                    </div>
+                </div>
+                <a href="/books?featured=true" class="nav-item">Featured</a>
+                <a href="/books?bestseller=true" class="nav-item">Bestsellers</a>
+                <a href="/books?newArrival=true" class="nav-item">New Arrivals</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-nav">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li><a href="/">Home</a></li>
+                <li class="active">Shopping Cart</li>
+            </ol>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">Shopping Cart</h1>
+                <p class="page-subtitle">Review your selected books</p>
+            </div>
+
+            <!-- Cart Content -->
+            <div class="cart-container">
+                <!-- Empty Cart -->
+                <div class="empty-cart" id="emptyCart">
+                    <div class="empty-cart-content">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h2>Your cart is empty</h2>
+                        <p>Add some books to get started!</p>
+                        <a href="/books" class="btn btn-primary btn-lg">Browse Books</a>
+                    </div>
+                </div>
+
+                <!-- Cart Items -->
+                <div class="cart-content" id="cartContent" style="display: none;">
+                    <div class="cart-layout">
+                        <div class="cart-items">
+                            <div class="cart-header">
+                                <h2>Cart Items (<span id="cartItemCount">0</span>)</h2>
+                                <button class="clear-cart-btn" id="clearCartBtn">
+                                    <i class="fas fa-trash"></i>
+                                    Clear Cart
+                                </button>
+                            </div>
+
+                            <div class="cart-items-list" id="cartItemsList">
+                                <!-- Cart items will be loaded here -->
+                            </div>
+                        </div>
+
+                        <div class="cart-summary">
+                            <div class="summary-card">
+                                <h3>Order Summary</h3>
+                                
+                                <div class="summary-details">
+                                    <div class="summary-row">
+                                        <span>Subtotal</span>
+                                        <span id="cartSubtotal">৳0</span>
+                                    </div>
+                                    
+                                    <div class="summary-row delivery-row">
+                                        <span>
+                                            Delivery Charge
+                                            <i class="fas fa-info-circle" 
+                                               title="Free delivery on orders above ৳1000"
+                                               data-tooltip="Free delivery on orders above ৳1000"></i>
+                                        </span>
+                                        <span id="deliveryCharge">৳0</span>
+                                    </div>
+                                    
+                                    <div class="summary-row total-row">
+                                        <strong>
+                                            <span>Total</span>
+                                            <span id="cartTotal">৳0</span>
+                                        </strong>
+                                    </div>
+                                </div>
+
+                                <div class="delivery-info">
+                                    <div class="info-item">
+                                        <i class="fas fa-money-bill-wave"></i>
+                                        <span>Cash on Delivery</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <i class="fas fa-truck"></i>
+                                        <span>2-5 business days</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <i class="fas fa-shield-alt"></i>
+                                        <span>Secure checkout</span>
+                                    </div>
+                                </div>
+
+                                <div class="checkout-actions">
+                                    <a href="/checkout" class="btn btn-primary btn-lg btn-full" id="checkoutBtn">
+                                        <i class="fas fa-credit-card"></i>
+                                        Proceed to Checkout
+                                    </a>
+                                    <a href="/books" class="btn btn-outline btn-full">
+                                        <i class="fas fa-arrow-left"></i>
+                                        Continue Shopping
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Promotion Code -->
+                            <div class="promo-section">
+                                <h4>Have a promotion code?</h4>
+                                <div class="promo-form">
+                                    <input type="text" placeholder="Enter code" class="promo-input" id="promoInput">
+                                    <button class="btn btn-outline" id="applyPromoBtn">Apply</button>
+                                </div>
+                                <div class="promo-message" id="promoMessage"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommended Books -->
+            <section class="recommended-books" id="recommendedBooks" style="display: none;">
+                <div class="section-header">
+                    <h2>You might also like</h2>
+                    <p>Recommended books based on your cart</p>
+                </div>
+                <div class="books-grid" id="recommendedBooksGrid">
+                    <!-- Recommended books will be loaded here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Remove Item Modal -->
+    <div class="modal" id="removeItemModal">
+        <div class="modal-overlay" onclick="closeRemoveModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Remove Item</h3>
+                <button class="modal-close" onclick="closeRemoveModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to remove this item from your cart?</p>
+                <div class="remove-item-details" id="removeItemDetails">
+                    <!-- Item details will be shown here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeRemoveModal()">Cancel</button>
+                <button class="btn btn-danger" id="confirmRemoveBtn">Remove Item</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clear Cart Modal -->
+    <div class="modal" id="clearCartModal">
+        <div class="modal-overlay" onclick="closeClearCartModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Clear Cart</h3>
+                <button class="modal-close" onclick="closeClearCartModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to remove all items from your cart?</p>
+                <p class="text-muted">This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeClearCartModal()">Cancel</button>
+                <button class="btn btn-danger" id="confirmClearCartBtn">Clear All Items</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <i class="fas fa-book-open"></i>
+                        <span>Bangladesh Book Store</span>
+                    </div>
+                    <p>Your trusted online bookstore in Bangladesh. We deliver quality books right to your doorstep with cash on delivery.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="/books">All Books</a></li>
+                        <li><a href="/books?featured=true">Featured Books</a></li>
+                        <li><a href="/books?bestseller=true">Bestsellers</a></li>
+                        <li><a href="/books?newArrival=true">New Arrivals</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="/books?category=Fiction">Fiction</a></li>
+                        <li><a href="/books?category=Academic">Academic</a></li>
+                        <li><a href="/books?category=Children">Children</a></li>
+                        <li><a href="/books?category=Science">Science</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="openOrderTracker()">Track Order</a></li>
+                        <li><a href="#" onclick="openContactModal()">Contact Us</a></li>
+                        <li><a href="#" onclick="openHelpModal()">Help & FAQ</a></li>
+                        <li><a href="#" onclick="openDeliveryInfo()">Delivery Info</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 Bangladesh Book Store. All rights reserved.</p>
+                    <div class="payment-methods">
+                        <span>Payment: </span>
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Cash on Delivery</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Toast Messages -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/js/utils.js"></script>
+    <script src="/js/cart.js"></script>
+    <script src="/js/main.js"></script>
+    <script src="/js/cart-page.js"></script>
+</body>
+</html>
